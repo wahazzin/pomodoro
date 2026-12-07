@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – Pomodoro</title>
+    <link rel="stylesheet" href="Layout.css">
+</head>
+
+<body>
+
+<header class="site-header sub">
+
+    <nav class="navbar">
+
+        <ul class="nav-links nav-left">
+            <li><a href="Pizza.html">HOME</a></li>
+            <li><a href="PizzaMenu.html">MENU</a></li>
+        </ul>
+
+        <a href="Pizza.html" class="logo">
+            <img src="images/logo.png" alt="Pomodoro Pizzeria">
+        </a>
+
+        <ul class="nav-links nav-right">
+            <li><a href="PizzaAbout.html">OUR STORY</a></li>
+            <li><a href="PizzaKontakt.html">CONTACT</a></li>
+        </ul>
+
+    </nav>
+
+</header>
+
+
+<main class="sub-page">
+
+    <div class="menu-intro">
+        <p class="small-heading">COME AND SEE US</p>
+        <h1>Contact</h1>
+        <p>Walk in, call us, or book a table for a bigger group.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div>
+            <div class="contact-block">
+                <h3>ADDRESS</h3>
+                <!-- CHANGE: write the address you want here -->
+                <p>Lilla Torg 5<br>211 34 Malmö</p>
+            </div>
+
+            <div class="contact-block">
+                <h3>PHONE</h3>
+                <!-- tel: makes it callable on a phone -->
+                <p><a href="tel:+4640987654">040-98 76 54</a></p>
+            </div>
+
+            <div class="contact-block">
+                <h3>EMAIL</h3>
+                <!-- mailto: opens the mail app -->
+                <p><a href="mailto:ciao@pomodoro.se">ciao@pomodoro.se</a></p>
+            </div>
+
+            <div class="contact-block">
+                <h3>OPENING HOURS</h3>
+                <table class="hours">
+                    <tr><td>Monday – Thursday</td><td>11:00 – 22:00</td></tr>
+                    <tr><td>Friday – Saturday</td><td>11:00 – 23:00</td></tr>
+                    <tr><td>Sunday</td><td>12:00 – 21:00</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- The map. The CSS filter gives it a warm tone so it fits the site. -->
+        <iframe class="map"
+                src="https://www.google.com/maps?q=Lilla+Torg+Malm%C3%B6&z=16&output=embed"
+                title="Map to Pomodoro"
+                loading="lazy"></iframe>
+
+    </div>
+
+    <div class="menu-note">
+        <h2>Booking a bigger table?</h2>
+        <p>Give us a call and we will set it up for you.</p>
+        <a href="tel:+4640987654" class="menu-button">CALL US →</a>
+    </div>
+
+</main>
+
+<footer>
+    <img src="images/pizza-spin.png" class="footer-photo" alt="">
+    <p>POMODORO PIZZERIA &amp; BAR</p>
+    <p>POMODORO. © 2026 Made with amore.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

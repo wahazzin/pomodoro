@@ -1,0 +1,1200 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #F5F0E7;
+    color: #24211E;
+    font-family: Georgia, serif;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+
+
+/* HEADER */
+
+.site-header {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* VIDEO BACKGROUND */
+
+.header-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background-color: #24211E;
+    margin: 0 2%;
+    min-height: 125px;
+
+    display: grid;
+    grid-template-columns: 1fr 190px 1fr;
+    align-items: center;
+
+    padding: 0 2%;
+    border-radius: 0 0 38px 38px;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    list-style: none;
+    width: 100%;
+}
+
+.nav-left {
+    grid-column: 1;
+    justify-content: center;
+}
+
+.nav-right {
+    grid-column: 3;
+    justify-content: center;
+}
+
+.nav-links a {
+    color: #F5F0E7;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #C65B46;
+}
+
+/* LOGO */
+
+.logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -20%);
+    z-index: 5;
+}
+
+.logo img {
+    width: 175px;
+    height: 175px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+
+/* HERO */
+
+.hero {
+    position: relative;
+    z-index: 2;
+    min-height: 550px;
+    height: 550px;
+    background-color: #24211E;
+    display: flex;
+    align-items: center;
+    padding: 60px 8% 45px;
+    overflow: hidden;
+}
+
+/* ROTATING PIZZA */
+
+.scroll-pizza {
+    position: absolute;
+    width: 60%;
+    max-width: 750px;
+    left: 0%;
+    top: -350px;
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.3));
+    will-change: transform;
+
+    animation: pizzaRotation linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0% 100%;
+}
+
+@keyframes pizzaRotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(120deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TEXT ON THE RIGHT */
+
+.hero-content {
+    position: relative;
+    z-index: 4;
+
+    width: 42%;
+    margin-left: 65%;
+    margin-top: -65px;
+
+    color: #F5F0E7;
+
+    animation: fadeUp 1s ease both;
+}
+
+.hero .small-heading {
+    color: #932b2b;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(50px, 5.5vw, 70px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #932b2b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: normal;
+}
+
+.hero-text {
+    font-family: Arial, sans-serif;
+    margin-bottom: 28px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #F5F0E7;
+}
+
+.big-image {
+    height: 90vh;
+    background-color: #24211E;
+}
+
+.big-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+/* ANIMATIVE SECTION */
+
+.animative {
+    background-color: #F5F0E7;
+    padding: 100px 8%;
+}
+
+.animative-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.animative-text-content {
+    max-width: 550px;
+    width: 100%;
+    min-width: 0;
+}
+
+.animative-label {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+/* HEADING SIZE */
+
+.animative-content h2 {
+    font-size: clamp(40px, 5vw, 70px);
+    font-weight: normal;
+    line-height: 1.1;
+    color: #24211E;
+}
+
+.animative-content h2 .heading-line-two {
+    display: block;
+    color: #932B2B;
+    animation: waveDown linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+}
+
+.animative-text {
+    max-width: 450px;
+    margin-top: 30px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.animative-video {
+    /* Slides up into place as you scroll past it (scroll-driven animation) */
+    animation: slideInOnScroll linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+
+    width: 125%;
+    height: 700px;
+    overflow: hidden;
+    margin-top: 40px;
+    margin-left: -50px;
+}
+
+.animative-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: 0;
+}
+
+
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 110px 20px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background-color: #8E2928;
+}
+
+.intro h2 {
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.intro p:last-child {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    color: #F5F0E7;
+}
+
+/* MENU PAGE */
+
+.menu-page {
+    padding: 80px 8%;
+}
+
+.menu-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.menu-heading h1,
+.about-heading h1 {
+    font-size: clamp(50px, 7vw, 85px);
+    margin-bottom: 20px;
+}
+
+.menu-heading p:last-child {
+    font-family: Arial, sans-serif;
+}
+
+.pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.pizza-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pizza-card {
+    overflow: hidden;
+}
+
+.pizza-card img:hover {
+    transform: scale(1.04);
+}
+
+.pizza-card h2 {
+    margin-top: 20px;
+    font-size: 25px;
+}
+
+.pizza-card p {
+    font-family: Arial, sans-serif;
+    margin-top: 10px;
+    color: #69625A;
+}
+
+.pizza-card .price {
+    color: #671d1c;
+    font-weight: bold;
+}
+
+/* ABOUT PAGE */
+
+.about-page {
+    padding: 80px 10%;
+}
+
+.about-heading {
+    max-width: 750px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.about-heading p:last-child {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
+
+.about-image img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.contact {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.contact h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    font-family: Arial, sans-serif;
+    margin: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #24211E;
+    color: #F5F0E7;
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 7%;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+footer {
+    position: relative;
+    align-items: center;
+    gap: 25px;
+}
+
+/* The little pizza in the footer. It sits in the row like the
+   text, so nothing is covered. */
+.footer-photo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: transform 0.6s ease;
+}
+
+footer:hover .footer-photo {
+    transform: rotate(45deg);
+}
+
+/* Push the copyright line to the far right */
+footer p:last-child {
+    margin-left: auto;
+    color: #B5ADA2;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .scroll-pizza {
+        width: 75%;
+        max-width: 350px;
+        left: 50%;
+        top: -70px;
+        translate: -50% 0;
+    }
+    
+   
+    
+    .hero {
+        min-height: 480px;
+        padding: 70px 8% 50px;
+    }
+    
+    .hero-content {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0;
+        text-align: center;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-button {
+        font-size: 9px;
+        padding: 11px;
+    }
+
+    .hero {
+        min-height: 520px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .animative {
+        padding: 60px 7%;
+    }
+    
+    .animative-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    
+    .animative-content h2 {
+        font-size: 42px;
+    }
+    
+    .animative-video {
+        height: 350px;
+    }
+
+    .intro {
+        padding: 75px 25px;
+    }
+
+    .intro h2 {
+        font-size: 36px;
+    }
+
+    .featured {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 40px 7%;
+    }
+
+    .pizza-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pizza-card img {
+        height: 300px;
+    }
+
+    .menu-page {
+        padding: 60px 7%;
+    }
+
+    .about-page {
+        padding: 60px 7%;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+/* RESPECT REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* HIDE VIDEO CONTROLS */
+
+.animative-video video::-webkit-media-controls {
+    display: none !important;
+}
+
+.animative-video video::-webkit-media-controls-enclosure {
+    display: none !important;
+}
+
+.animative-video video::-webkit-media-controls-panel {
+    display: none !important;
+}
+
+@keyframes revealOnScroll {
+    from {
+        opacity: 0;
+        transform: translateY(70px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInOnScroll {
+    from {
+        transform: translateY(100px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+
+
+/* HEADING WAVE ANIMATION */
+
+.animative-content h2 .heading-line {
+    display: block;
+    opacity: 1;
+    animation: headingWave linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+}
+
+.animative-content h2 .heading-line-one {
+    color: #24211E;
+}
+
+.animative-content h2 .heading-line-two {
+    color: #932B2B;
+}
+
+@keyframes headingWave {
+    0% {
+        opacity: 0;
+        transform: translateY(70px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.big-image img {
+    animation: revealOnScroll linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+}
+
+
+
+/* POMODORO MENU BUTTON */
+
+.menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 20px 45px;
+    min-width: 230px;
+
+    background: #852323;
+    color: #ffffff;
+
+    border: 2px solid #932B2B;
+    border-radius: 50px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    box-shadow: 0 6px 18px rgba(147, 43, 43, 0.25);
+
+    transition: all 0.5s ease-in-out;
+}
+.menu-button:hover {
+    background: transparent;
+    color: #631414;
+    border-color: #652a2a;
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(147, 43, 43, 0.2);
+}
+
+.menu-button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================================
+   LOADING SCREEN
+   JavaScript counts 0 -> 100 and stores it in the CSS
+   variable --p (0 to 1). CSS uses that number to fill the
+   red line. When it reaches 100 the whole screen is cut
+   away upwards with clip-path.
+   ========================================================= */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+
+    background-color: #F5F0E7;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 45px 6% 60px;
+
+    /* inset(0 0 0 0) = the whole screen is visible */
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* When JS adds .done the screen is cut away from the bottom up,
+   so it slides off the top. */
+.loader.done {
+    clip-path: inset(0 0 100% 0);
+}
+
+/* The faint pizza turning slowly in the background */
+.loader-pizza {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(78vw, 680px);
+    translate: -50% -50%;
+    opacity: 0.1;
+    animation: slowSpin 40s linear infinite;
+    pointer-events: none;
+}
+
+/* Everything else sits on top of the pizza */
+.loader-top,
+.loader-logo,
+.loader-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.loader-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #932B2B;
+}
+
+.loader-logo {
+    align-self: center;
+    width: clamp(160px, 19vw, 240px);
+    animation: logoBreathe 1.6s ease-in-out infinite alternate;
+}
+
+.loader-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.loader-word {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(16px, 2vw, 24px);
+    color: #24211E;
+}
+
+/* The big number. tabular-nums keeps every digit the same
+   width, so the text does not jump while it counts. */
+.loader-count {
+    font-family: Georgia, serif;
+    font-size: clamp(70px, 13vw, 170px);
+    line-height: 1;
+    color: #932B2B;
+    font-variant-numeric: tabular-nums;
+}
+
+.loader-count small {
+    font-size: 0.35em;
+    vertical-align: top;
+}
+
+/* The red line at the bottom. scaleX(0) = 0% wide.
+   JS raises --p from 0 to 1, so the line grows. */
+.loader-line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+    height: 4px;
+    width: 100%;
+    background-color: #932B2B;
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+}
+
+@keyframes slowSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes logoBreathe {
+    from { transform: scale(1); }
+    to   { transform: scale(1.04); }
+}
+
+
+/* =========================================================
+   MENU PAGE
+   ========================================================= */
+
+.menu-intro {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 70px;
+}
+
+.menu-intro .small-heading {
+    color: #932B2B;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.menu-intro h1 {
+    font-size: clamp(50px, 7vw, 85px);
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.menu-intro p {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    color: #69625A;
+}
+
+/* Two columns of categories on a wide screen */
+.menu-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.menu-category h2 {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #932B2B;
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #24211E;
+}
+
+/* One dish. The name, the dotted line and the price sit on
+   one row. The dotted line stretches to fill the gap. */
+.dish {
+    display: flex;
+    flex-wrap: wrap;          /* lets the description drop to its own line */
+    align-items: baseline;
+    gap: 12px;
+    padding: 18px 6px;
+    border-bottom: 1px solid rgba(36, 33, 30, 0.12);
+    transition: background-color 0.35s ease, padding-left 0.35s ease;
+}
+
+.dish:hover {
+    background-color: rgba(147, 43, 43, 0.06);
+    padding-left: 16px;
+}
+
+.dish-name {
+    font-size: 21px;
+    white-space: nowrap;
+}
+
+/* The dotted leader line. flex: 1 makes it eat the empty space. */
+.dish-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(36, 33, 30, 0.35);
+    transform: translateY(-5px);
+}
+
+.dish-price {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: #932B2B;
+    white-space: nowrap;
+}
+
+/* The description sits under the name, full width */
+.dish-desc {
+    flex-basis: 100%;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #69625A;
+    margin-top: 4px;
+}
+
+/* A dish we want to point out */
+.dish-tag {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #F5F0E7;
+    background-color: #932B2B;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* The red strip at the bottom of the menu page */
+.menu-note {
+    text-align: center;
+    margin-top: 80px;
+    padding: 60px 20px;
+    background-color: #24211E;
+    color: #F5F0E7;
+}
+
+.menu-note h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.menu-note p {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #CFC7BB;
+}
+
+
+/* =========================================================
+   STORY + CONTACT PAGES
+   ========================================================= */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1150px;
+    margin: 0 auto 90px;
+}
+
+.story-grid img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.story-text h2 {
+    font-size: clamp(34px, 4.5vw, 54px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.story-text p {
+    font-family: Arial, sans-serif;
+    line-height: 1.9;
+    color: #69625A;
+    margin-bottom: 16px;
+}
+
+/* The three small facts (since 1946 / wood oven / 40 seats) */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1150px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.fact {
+    padding: 42px 20px;
+    border: 1px solid rgba(36, 33, 30, 0.15);
+    transition: transform 0.45s ease, background-color 0.45s ease;
+}
+
+.fact:hover {
+    transform: translateY(-6px);
+    background-color: rgba(147, 43, 43, 0.05);
+}
+
+.fact strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    color: #932B2B;
+    margin-bottom: 8px;
+}
+
+.fact span {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #69625A;
+}
+
+/* Contact page */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-block {
+    margin-bottom: 36px;
+}
+
+.contact-block h3 {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #932B2B;
+    margin-bottom: 10px;
+}
+
+.contact-block p {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
+
+.hours {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.hours td {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(36, 33, 30, 0.12);
+}
+
+.hours td:last-child {
+    text-align: right;
+    color: #932B2B;
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    border: 0;
+    /* A warm filter so the map matches the cream look */
+    filter: sepia(0.25) saturate(0.85) contrast(0.95);
+}
+
+
+/* =========================================================
+   MOBILE FOR THE NEW SECTIONS
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .menu-columns,
+    .story-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .story-grid img {
+        height: 300px;
+    }
+
+    .loader {
+        padding: 30px 7% 50px;
+    }
+
+    /* Only the name at the top, otherwise the two texts collide */
+    .loader-top span:last-child {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   HEADER ON THE SUB PAGES
+   The home page header is 100vh tall because it holds the
+   video. The other pages have no video, so there the header
+   is only as tall as the navbar.
+   ========================================================= */
+
+.site-header.sub {
+    height: auto;
+    min-height: 0;
+    background-color: #F5F0E7;
+}
+
+/* Space under the navbar so the logo does not touch the content */
+.sub-page {
+    padding: 110px 8% 90px;
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR
+   On a wide screen the navbar is a grid with three columns
+   and the logo sits in the middle, placed with position:
+   absolute. On a phone there is no room for that, so we
+   stack everything in one column and put the logo on top.
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        grid-template-columns: 1fr;   /* one column instead of three */
+        justify-items: center;
+        min-height: 0;
+        gap: 14px;
+        padding: 18px 4%;
+        border-radius: 0 0 26px 26px;
+    }
+
+    /* The logo was pulled out of the flow with position: absolute.
+       Here we put it back in the row. order: -1 moves it first. */
+    .logo {
+        position: static;
+        transform: none;
+        order: -1;
+    }
+
+    .logo img {
+        width: 105px;
+        height: 105px;
+    }
+
+    /* Both link lists go in the same column, side by side */
+    .nav-left,
+    .nav-right {
+        grid-column: 1;
+        width: auto;
+        gap: 26px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+}

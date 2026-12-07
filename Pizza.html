@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro – Italian Pizzeria</title>
+    <link rel="stylesheet" href="Layout.css">
+</head>
+
+<body>
+
+<!-- LOADING SCREEN: counts 0-100 % (script.js part 1), then slides away upwards -->
+<div class="loader" aria-hidden="true">
+    <div class="loader-top">
+        <span>POMODORO</span>
+        <span>PIZZERIA &amp; BAR · EST. 1946</span>
+    </div>
+
+    <img class="loader-pizza" src="images/pizza-spin.png" alt="">
+    <img class="loader-logo" src="images/logo.png" alt="">
+
+    <div class="loader-bottom">
+        <span class="loader-word">Heating the oven…</span>
+        <span class="loader-count">0<small>%</small></span>
+    </div>
+
+    <div class="loader-line"></div>
+</div>
+
+
+<header class="site-header">
+
+    <!-- VIDEO BACKGROUND -->
+    <video class="header-video" autoplay muted loop playsinline>
+        <source src="images/Pizzavedeo.mp4" type="video/mp4">
+    </video>
+
+    <nav class="navbar">
+
+        <!-- LEFT LINKS -->
+        <ul class="nav-links nav-left">
+            <li><a href="Pizza.html">HOME</a></li>
+            <li><a href="PizzaMenu.html">MENU</a></li>
+        </ul>
+
+        <!-- CENTER LOGO -->
+        <a href="Pizza.html" class="logo">
+            <img src="images/logo.png" alt="Pomodoro Pizzeria">
+        </a>
+
+        <!-- RIGHT LINKS -->
+        <ul class="nav-links nav-right">
+            <li><a href="PizzaAbout.html">OUR STORY</a></li>
+            <li><a href="PizzaKontakt.html">CONTACT</a></li>
+        </ul>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    <section class="hero">
+
+        <!-- ROTATING PIZZA: turns as you scroll (scroll-driven animation) -->
+        <img src="images/pizza-spin.png"
+             class="scroll-pizza"
+             alt="Italian pizza">
+
+        <!-- TEXT ON THE RIGHT -->
+        <div class="hero-content">
+
+            <p class="small-heading">
+                AUTHENTIC ITALIAN PIZZERIA
+            </p>
+
+            <h1>
+                A little taste<br>
+                of <span>Italy.</span>
+            </h1>
+
+            <p class="hero-text">
+                Good pizza. Good people.
+                A little Italian magic.
+            </p>
+
+            <a href="PizzaMenu.html" class="main-button menu-button">
+                DISCOVER OUR MENU →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="big-image">
+        <img src="images/italian-pasta.jpg" alt="Fresh Italian pasta">
+    </section>
+
+
+    <section class="animative">
+
+        <div class="animative-content">
+
+            <div class="animative-text-content">
+                <p class="animative-label">THE POMODORO EXPERIENCE</p>
+
+                <h2 class="scroll-heading">
+                    <span class="heading-line heading-line-one">WHERE ITALY</span>
+                    <span class="heading-line heading-line-two">MEETS THE TABLE.</span>
+                </h2>
+
+                <p class="animative-text">
+                    Inspired by the heart of Italy, we bring people
+                    together through authentic flavours, fresh
+                    ingredients and the joy of sharing delicious food.
+                </p>
+            </div>
+
+            <div class="animative-video">
+                <video muted playsinline>
+                    <source src="images/italian-video.mp4" type="video/mp4">
+                </video>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="intro">
+        <a href="PizzaMenu.html" class="menu-button">
+            DISCOVER OUR MENU →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <img src="images/pizza-spin.png" class="footer-photo" alt="">
+    <p>POMODORO PIZZERIA &amp; BAR</p>
+    <p>POMODORO. © 2026 Made with amore.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
