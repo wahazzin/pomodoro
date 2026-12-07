@@ -27,25 +27,31 @@
     <div class="loader-line"></div>
 </div>
 
+<!-- SKIP LINK: the first thing the Tab key reaches. Lets keyboard
+     users jump straight to the content, past the navbar. -->
+<a href="#main" class="skip-link">Skip to content</a>
+
 
 <header class="site-header">
 
-    <!-- VIDEO BACKGROUND -->
+    <!-- VIDEO BACKGROUND (decorative, muted, loops) -->
     <video class="header-video" autoplay muted loop playsinline>
         <source src="images/Pizzavedeo.mp4" type="video/mp4">
     </video>
 
-    <nav class="navbar">
+    <!-- NAVBAR: a grid with three columns – links | logo | links.
+         aria-current="page" marks the page we are on. -->
+    <nav class="navbar" aria-label="Main">
 
         <!-- LEFT LINKS -->
         <ul class="nav-links nav-left">
-            <li><a href="Pizza.html">HOME</a></li>
+            <li><a href="Pizza.html" aria-current="page">HOME</a></li>
             <li><a href="PizzaMenu.html">MENU</a></li>
         </ul>
 
         <!-- CENTER LOGO -->
         <a href="Pizza.html" class="logo">
-            <img src="images/logo.png" alt="Pomodoro Pizzeria">
+            <img src="images/logo.png" alt="Pomodoro Pizzeria – back to the home page">
         </a>
 
         <!-- RIGHT LINKS -->
@@ -56,90 +62,162 @@
 
     </nav>
 
+    <!-- HEADER CAPTION: small text at the bottom of the video.
+         It fades up when the loading screen is gone. -->
+    <div class="container header-caption">
+        <p class="header-tag">Pizzeria &amp; Bar · Malmö · Est. 1946</p>
+        <a href="#main" class="scroll-cue">Scroll <span aria-hidden="true"></span></a>
+    </div>
+
 </header>
 
 
-<main>
+<main id="main">
 
+    <!-- HERO: the rotating pizza on the left, the text on the right -->
     <section class="hero">
+        <div class="container hero-grid">
 
-        <!-- ROTATING PIZZA: turns as you scroll (scroll-driven animation) -->
-        <img src="images/pizza-spin.png"
-             class="scroll-pizza"
-             alt="Italian pizza">
+            <!-- ROTATING PIZZA: turns as you scroll (scroll-driven animation) -->
+            <div class="hero-visual">
+                <img src="images/pizza-spin.png" class="scroll-pizza"
+                     alt="A Pomodoro pizza with tomato, burrata and fresh rocket">
+            </div>
 
-        <!-- TEXT ON THE RIGHT -->
-        <div class="hero-content">
+            <!-- TEXT -->
+            <div class="hero-content reveal">
+                <p class="eyebrow">Authentic Italian pizzeria</p>
 
-            <p class="small-heading">
-                AUTHENTIC ITALIAN PIZZERIA
-            </p>
+                <h1>A little taste<br>of <em>Italy.</em></h1>
 
-            <h1>
-                A little taste<br>
-                of <span>Italy.</span>
-            </h1>
+                <p class="lead">Good pizza. Good people. A little Italian magic,
+                   baked in a wood-fired oven since 1946.</p>
 
-            <p class="hero-text">
-                Good pizza. Good people.
-                A little Italian magic.
-            </p>
+                <a href="PizzaMenu.html" class="menu-button">Discover our menu <span class="arrow" aria-hidden="true">→</span></a>
 
-            <a href="PizzaMenu.html" class="main-button menu-button">
-                DISCOVER OUR MENU →
-            </a>
+                <!-- Three small facts. A list, because they are a group of items. -->
+                <ul class="hero-notes">
+                    <li>Wood-fired oven</li>
+                    <li>48 h dough</li>
+                    <li>Since 1946</li>
+                </ul>
+            </div>
 
         </div>
-
-    </section>
-
-    <section class="big-image">
-        <img src="images/italian-pasta.jpg" alt="Fresh Italian pasta">
     </section>
 
 
-    <section class="animative">
+    <!-- BIG IMAGE: <figure> + <figcaption> = a picture with its caption -->
+    <figure class="big-image">
+        <img src="images/italian-pasta.jpg" alt="A plate of spaghetti with tomato ragù, parmesan and fresh basil">
+        <figcaption class="container">
+            <span class="eyebrow">Fatto a mano</span>
+            <p>Fresh pasta, made by hand every morning.</p>
+        </figcaption>
+    </figure>
 
-        <div class="animative-content">
+
+    <!-- THE POMODORO EXPERIENCE: text on the left, a video that
+         starts playing when you scroll to it (script.js part 2) -->
+    <section class="section animative">
+        <div class="container animative-content">
 
             <div class="animative-text-content">
-                <p class="animative-label">THE POMODORO EXPERIENCE</p>
+                <p class="eyebrow">The Pomodoro experience</p>
 
                 <h2 class="scroll-heading">
-                    <span class="heading-line heading-line-one">WHERE ITALY</span>
-                    <span class="heading-line heading-line-two">MEETS THE TABLE.</span>
+                    <span class="heading-line heading-line-one">Where Italy</span>
+                    <span class="heading-line heading-line-two">meets the table.</span>
                 </h2>
 
-                <p class="animative-text">
+                <p class="animative-text reveal">
                     Inspired by the heart of Italy, we bring people
                     together through authentic flavours, fresh
                     ingredients and the joy of sharing delicious food.
                 </p>
+
+                <a href="PizzaAbout.html" class="text-link">Read our story →</a>
             </div>
 
-            <div class="animative-video">
-                <video muted playsinline>
+            <!-- The video is decorative, so it has no sound and no controls -->
+            <div class="animative-video framed">
+                <video muted playsinline loop>
                     <source src="images/italian-video.mp4" type="video/mp4">
                 </video>
             </div>
 
         </div>
-
     </section>
 
 
-    <section class="intro">
-        <a href="PizzaMenu.html" class="menu-button">
-            DISCOVER OUR MENU →
-        </a>
+    <!-- CALL TO ACTION: the red card that tells the visitor what to do next.
+         section--flush-top: the section above already has space under it. -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="cta-card reveal">
+                <p class="eyebrow eyebrow--center">Buon appetito</p>
+                <h2>Hungry already?</h2>
+                <p>Have a look at what comes out of our oven this week.</p>
+                <a href="PizzaMenu.html" class="menu-button menu-button--light">Discover our menu <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+        </div>
     </section>
 
 </main>
 
-<footer>
+<!-- FOOTER: brand | visit | hours | explore, then a copyright row -->
+<footer class="site-footer">
+
+    <div class="container footer-grid">
+
+        <!-- BRAND: the wordmark (made cream with a CSS filter) and a short text -->
+        <div class="footer-brand">
+            <img src="images/wordmark.png" class="footer-wordmark"
+                 alt="Pomodoro – Pizzeria &amp; Bar, Est. 1946, Italian Style">
+            <p>Wood-fired pizza and fresh pasta, made by hand in the heart of Malmö since 1946.</p>
+        </div>
+
+        <!-- VISIT: <address> is the right tag for contact details -->
+        <div>
+            <h2 class="footer-heading">Visit</h2>
+            <address>
+                Lilla Torg 5<br>
+                211 34 Malmö<br>
+                <a href="tel:+4640987654">040-98 76 54</a><br>
+                <a href="mailto:ciao@pomodoro.se">ciao@pomodoro.se</a>
+            </address>
+        </div>
+
+        <!-- HOURS -->
+        <div>
+            <h2 class="footer-heading">Hours</h2>
+            <p>Mon – Thu  11 – 22<br>
+               Fri – Sat  11 – 23<br>
+               Sunday  12 – 21</p>
+        </div>
+
+        <!-- EXPLORE: the same links as the navbar -->
+        <nav aria-label="Footer">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+                <li><a href="Pizza.html">Home</a></li>
+                <li><a href="PizzaMenu.html">Menu</a></li>
+                <li><a href="PizzaAbout.html">Our Story</a></li>
+                <li><a href="PizzaKontakt.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- BOTTOM ROW. Write where your photos and videos came from here too. -->
+    <div class="container footer-bottom">
+        <p>© 2026 Pomodoro Pizzeria &amp; Bar</p>
+        <p>Made with <em>amore</em> in Malmö.</p>
+    </div>
+
+    <!-- Decorative pizza in the corner, so alt is empty -->
     <img src="images/pizza-spin.png" class="footer-photo" alt="">
-    <p>POMODORO PIZZERIA &amp; BAR</p>
-    <p>POMODORO. © 2026 Made with amore.</p>
+
 </footer>
 
 <script src="script.js"></script>

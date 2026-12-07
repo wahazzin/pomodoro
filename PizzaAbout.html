@@ -9,21 +9,31 @@
 
 <body>
 
+<!-- SKIP LINK: the first thing the Tab key reaches. Lets keyboard
+     users jump straight to the content, past the navbar. -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- SUB PAGE HEADER: only the navbar, no video -->
 <header class="site-header sub">
 
-    <nav class="navbar">
+    <!-- NAVBAR: a grid with three columns – links | logo | links.
+         aria-current="page" marks the page we are on. -->
+    <nav class="navbar" aria-label="Main">
 
+        <!-- LEFT LINKS -->
         <ul class="nav-links nav-left">
             <li><a href="Pizza.html">HOME</a></li>
             <li><a href="PizzaMenu.html">MENU</a></li>
         </ul>
 
+        <!-- CENTER LOGO -->
         <a href="Pizza.html" class="logo">
-            <img src="images/logo.png" alt="Pomodoro Pizzeria">
+            <img src="images/logo.png" alt="Pomodoro Pizzeria – back to the home page">
         </a>
 
+        <!-- RIGHT LINKS -->
         <ul class="nav-links nav-right">
-            <li><a href="PizzaAbout.html">OUR STORY</a></li>
+            <li><a href="PizzaAbout.html" aria-current="page">OUR STORY</a></li>
             <li><a href="PizzaKontakt.html">CONTACT</a></li>
         </ul>
 
@@ -32,60 +42,146 @@
 </header>
 
 
-<main class="sub-page">
+<main id="main">
 
-    <div class="menu-intro">
-        <p class="small-heading">SINCE 1946</p>
-        <h1>Our Story</h1>
-        <p>Three generations, one wood-fired oven and a recipe
-           that has not changed since the day we opened.</p>
-    </div>
-
-    <div class="story-grid">
-        <img src="images/italian-pasta.jpg" alt="Pasta being served at Pomodoro">
-
-        <div class="story-text">
-            <h2>It started with <br>one oven.</h2>
-            <p>In 1946 our grandfather built a wood-fired oven at the back of
-               a small room and started selling pizza to the neighbours. He had
-               no menu. You got whatever was fresh that morning.</p>
-            <p>Eighty years later the oven is still here, and so is the idea
-               behind it: good ingredients, no shortcuts, and a table where
-               everyone fits.</p>
-            <p>We make our dough the day before and let it rest, we crush our
-               own tomatoes, and we bake every pizza over real wood. It takes
-               longer. We think you can taste it.</p>
+    <!-- PAGE INTRO: label, title, short text and a small ornament -->
+    <section class="page-intro">
+        <div class="container">
+            <p class="eyebrow eyebrow--center">Since 1946</p>
+            <h1>Our Story</h1>
+            <p class="lead">Three generations, one wood-fired oven and a recipe that has not changed since the day we opened.</p>
+            <span class="ornament" aria-hidden="true"></span>
         </div>
-    </div>
+    </section>
 
-    <!-- Three small facts about the restaurant -->
-    <div class="facts">
-        <div class="fact">
-            <strong>1946</strong>
-            <span>THE YEAR WE OPENED</span>
-        </div>
-        <div class="fact">
-            <strong>48 h</strong>
-            <span>DOUGH RESTING TIME</span>
-        </div>
-        <div class="fact">
-            <strong>40</strong>
-            <span>SEATS AROUND THE OVEN</span>
-        </div>
-    </div>
 
-    <div class="menu-note">
-        <h2>Come and taste it.</h2>
-        <p>Have a look at what we are serving this week.</p>
-        <a href="PizzaMenu.html" class="menu-button">SEE THE MENU →</a>
-    </div>
+    <!-- THE STORY: photo on the left, text on the right -->
+    <section class="section section--flush-top">
+        <div class="container story-grid">
+
+            <div class="framed reveal">
+                <img src="images/italian-pasta.jpg" alt="Spaghetti with tomato ragù and basil, served at Pomodoro">
+            </div>
+
+            <div class="story-text reveal">
+                <h2>It started with<br>one oven.</h2>
+                <!-- The first letter of this paragraph becomes a big "drop cap" with CSS -->
+                <p>In 1946 our grandfather built a wood-fired oven at the back of
+                   a small room and started selling pizza to the neighbours. He had
+                   no menu. You got whatever was fresh that morning.</p>
+                <p>Eighty years later the oven is still here, and so is the idea
+                   behind it: good ingredients, no shortcuts, and a table where
+                   everyone fits.</p>
+                <p>We make our dough the day before and let it rest, we crush our
+                   own tomatoes, and we bake every pizza over real wood. It takes
+                   longer. We think you can taste it.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FACTS: three numbers about the restaurant. A list, because they belong together. -->
+    <section class="section facts-band">
+        <div class="container">
+            <h2 class="visually-hidden">Pomodoro in numbers</h2>
+            <ul class="facts reveal">
+                <li class="fact">
+                    <strong>1946</strong>
+                    <span>The year we opened</span>
+                </li>
+                <li class="fact">
+                    <strong>48 h</strong>
+                    <span>Dough resting time</span>
+                </li>
+                <li class="fact">
+                    <strong>40</strong>
+                    <span>Seats around the oven</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- QUOTE: <blockquote> is the right tag for a quote,
+         <figcaption> says who said it -->
+    <section class="section">
+        <div class="container">
+            <figure class="quote reveal">
+                <blockquote>
+                    <p>Make it slowly, make it with love, and always keep a seat for one more.</p>
+                </blockquote>
+                <figcaption>— Our grandfather, 1946</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION: the red card that tells the visitor what to do next.
+         section--flush-top: the section above already has space under it. -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="cta-card reveal">
+                <p class="eyebrow eyebrow--center">Come and taste it</p>
+                <h2>A table is waiting.</h2>
+                <p>Have a look at what we are serving this week.</p>
+                <a href="PizzaMenu.html" class="menu-button menu-button--light">See the menu <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
 
 </main>
 
-<footer>
+<!-- FOOTER: brand | visit | hours | explore, then a copyright row -->
+<footer class="site-footer">
+
+    <div class="container footer-grid">
+
+        <!-- BRAND: the wordmark (made cream with a CSS filter) and a short text -->
+        <div class="footer-brand">
+            <img src="images/wordmark.png" class="footer-wordmark"
+                 alt="Pomodoro – Pizzeria &amp; Bar, Est. 1946, Italian Style">
+            <p>Wood-fired pizza and fresh pasta, made by hand in the heart of Malmö since 1946.</p>
+        </div>
+
+        <!-- VISIT: <address> is the right tag for contact details -->
+        <div>
+            <h2 class="footer-heading">Visit</h2>
+            <address>
+                Lilla Torg 5<br>
+                211 34 Malmö<br>
+                <a href="tel:+4640987654">040-98 76 54</a><br>
+                <a href="mailto:ciao@pomodoro.se">ciao@pomodoro.se</a>
+            </address>
+        </div>
+
+        <!-- HOURS -->
+        <div>
+            <h2 class="footer-heading">Hours</h2>
+            <p>Mon – Thu  11 – 22<br>
+               Fri – Sat  11 – 23<br>
+               Sunday  12 – 21</p>
+        </div>
+
+        <!-- EXPLORE: the same links as the navbar -->
+        <nav aria-label="Footer">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+                <li><a href="Pizza.html">Home</a></li>
+                <li><a href="PizzaMenu.html">Menu</a></li>
+                <li><a href="PizzaAbout.html">Our Story</a></li>
+                <li><a href="PizzaKontakt.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- BOTTOM ROW. Write where your photos and videos came from here too. -->
+    <div class="container footer-bottom">
+        <p>© 2026 Pomodoro Pizzeria &amp; Bar</p>
+        <p>Made with <em>amore</em> in Malmö.</p>
+    </div>
+
+    <!-- Decorative pizza in the corner, so alt is empty -->
     <img src="images/pizza-spin.png" class="footer-photo" alt="">
-    <p>POMODORO PIZZERIA &amp; BAR</p>
-    <p>POMODORO. © 2026 Made with amore.</p>
+
 </footer>
 
 <script src="script.js"></script>

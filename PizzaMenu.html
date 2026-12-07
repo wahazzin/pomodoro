@@ -9,19 +9,29 @@
 
 <body>
 
+<!-- SKIP LINK: the first thing the Tab key reaches. Lets keyboard
+     users jump straight to the content, past the navbar. -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- SUB PAGE HEADER: only the navbar, no video -->
 <header class="site-header sub">
 
-    <nav class="navbar">
+    <!-- NAVBAR: a grid with three columns – links | logo | links.
+         aria-current="page" marks the page we are on. -->
+    <nav class="navbar" aria-label="Main">
 
+        <!-- LEFT LINKS -->
         <ul class="nav-links nav-left">
             <li><a href="Pizza.html">HOME</a></li>
-            <li><a href="PizzaMenu.html">MENU</a></li>
+            <li><a href="PizzaMenu.html" aria-current="page">MENU</a></li>
         </ul>
 
+        <!-- CENTER LOGO -->
         <a href="Pizza.html" class="logo">
-            <img src="images/logo.png" alt="Pomodoro Pizzeria">
+            <img src="images/logo.png" alt="Pomodoro Pizzeria – back to the home page">
         </a>
 
+        <!-- RIGHT LINKS -->
         <ul class="nav-links nav-right">
             <li><a href="PizzaAbout.html">OUR STORY</a></li>
             <li><a href="PizzaKontakt.html">CONTACT</a></li>
@@ -32,177 +42,244 @@
 </header>
 
 
-<main class="sub-page">
+<main id="main">
 
-    <div class="menu-intro">
-        <p class="small-heading">FRESH FROM ITALY</p>
-        <h1>Our Menu</h1>
-        <p>Everything is made by hand in our kitchen and baked
-           in a wood-fired oven. Made with love, inspired by Italy.</p>
-    </div>
+    <!-- PAGE INTRO: label, title, short text and a small ornament -->
+    <section class="page-intro">
+        <div class="container">
+            <p class="eyebrow eyebrow--center">Fresh from Italy</p>
+            <h1>Our Menu</h1>
+            <p class="lead">Everything is made by hand in our kitchen and baked in a wood-fired oven. Made with love, inspired by Italy.</p>
+            <span class="ornament" aria-hidden="true"></span>
+        </div>
+    </section>
 
-    <!-- The categories sit in two columns on a wide screen,
-         and under each other on a phone. -->
-    <div class="menu-columns">
 
-        <!-- ADD A DISH: copy one whole <div class="dish"> and change the text -->
-        <section class="menu-category">
-            <h2>PIZZAS</h2>
+    <!-- THE MENU: the categories sit in two columns on a wide
+         screen, and under each other on a phone. -->
+    <section class="section section--flush-top">
+        <div class="container menu-columns">
+
+        <!-- ADD A DISH: copy one whole <div class="dish"> and change the text.
+             For a tag, add <span class="dish-tag dish-tag--spicy">Spicy</span>
+             (or dish-tag--popular) inside the <h3>. -->
+        <section class="menu-category reveal">
+            <p class="category-italian" lang="it">Le Pizze</p>
+            <h2>Pizzas</h2>
 
             <div class="dish">
-                <span class="dish-name">Margherita</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Margherita</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">129 kr</span>
                 <p class="dish-desc">Tomato, mozzarella, fresh basil.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Diavola</span>
-                <span class="dish-tag">SPICY</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Diavola <span class="dish-tag dish-tag--spicy">Spicy</span></h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">149 kr</span>
                 <p class="dish-desc">Tomato, mozzarella, spicy salami.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Quattro Formaggi</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Quattro Formaggi</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">155 kr</span>
                 <p class="dish-desc">Mozzarella, gorgonzola, parmesan, pecorino.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Prosciutto e Rucola</span>
-                <span class="dish-tag">POPULAR</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Prosciutto e Rucola <span class="dish-tag dish-tag--popular">Popular</span></h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">165 kr</span>
                 <p class="dish-desc">Parma ham, rocket, parmesan, cherry tomatoes.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Capricciosa</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Capricciosa</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">149 kr</span>
                 <p class="dish-desc">Ham, mushrooms, artichokes, olives.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Ortolana</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Ortolana</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">139 kr</span>
                 <p class="dish-desc">Grilled vegetables, mozzarella, basil oil.</p>
             </div>
         </section>
 
-        <section class="menu-category">
-            <h2>PASTA</h2>
+        <section class="menu-category reveal">
+            <p class="category-italian" lang="it">La Pasta</p>
+            <h2>Pasta</h2>
 
             <div class="dish">
-                <span class="dish-name">Carbonara</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Carbonara</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">159 kr</span>
                 <p class="dish-desc">Creamy sauce, parmesan and black pepper.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Tagliatelle al Ragù</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Tagliatelle al Ragù</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">169 kr</span>
                 <p class="dish-desc">Slow cooked beef ragù, parmesan.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Penne Arrabbiata</span>
-                <span class="dish-tag">SPICY</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Penne Arrabbiata <span class="dish-tag dish-tag--spicy">Spicy</span></h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">145 kr</span>
                 <p class="dish-desc">Tomato, garlic, chilli, parsley.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Lasagne della Casa</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Lasagne della Casa</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">165 kr</span>
                 <p class="dish-desc">Layered pasta, ragù, béchamel, parmesan.</p>
             </div>
         </section>
 
-        <section class="menu-category">
-            <h2>ANTIPASTI</h2>
+        <section class="menu-category reveal">
+            <p class="category-italian" lang="it">Antipasti</p>
+            <h2>Starters</h2>
 
             <div class="dish">
-                <span class="dish-name">Bruschetta</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Bruschetta</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">79 kr</span>
                 <p class="dish-desc">Grilled bread, tomato, garlic, olive oil.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Burrata</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Burrata</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">119 kr</span>
                 <p class="dish-desc">Creamy burrata, cherry tomatoes, basil.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Antipasto Misto</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Antipasto Misto</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">139 kr</span>
                 <p class="dish-desc">Cured meats, cheeses, olives, bread.</p>
             </div>
         </section>
 
-        <section class="menu-category">
-            <h2>DOLCI &amp; DRINKS</h2>
+        <section class="menu-category reveal">
+            <p class="category-italian" lang="it">Dolci &amp; Bevande</p>
+            <h2>Desserts &amp; Drinks</h2>
 
             <div class="dish">
-                <span class="dish-name">Tiramisù</span>
-                <span class="dish-tag">HOUSE FAVOURITE</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Tiramisù <span class="dish-tag dish-tag--popular">House favourite</span></h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">89 kr</span>
                 <p class="dish-desc">Made fresh every morning.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Panna Cotta</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Panna Cotta</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">79 kr</span>
                 <p class="dish-desc">Vanilla cream, berry sauce.</p>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Espresso</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Espresso</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">29 kr</span>
             </div>
 
             <div class="dish">
-                <span class="dish-name">San Pellegrino</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">San Pellegrino</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">39 kr</span>
             </div>
 
             <div class="dish">
-                <span class="dish-name">Glass of house wine</span>
-                <span class="dish-dots"></span>
+                <h3 class="dish-name">Glass of house wine</h3>
+                <span class="dish-dots" aria-hidden="true"></span>
                 <span class="dish-price">95 kr</span>
             </div>
         </section>
+        </div>
 
-    </div>
+        <div class="container">
+            <p class="menu-footnote">Allergies or special wishes? Just ask us – we are happy to help.</p>
+        </div>
+    </section>
 
-    <div class="menu-note">
-        <h2>Hungry?</h2>
-        <p>Book a table or just walk in. We are open seven days a week.</p>
-        <a href="PizzaKontakt.html" class="menu-button">FIND US →</a>
-    </div>
+    <!-- CALL TO ACTION: the red card that tells the visitor what to do next.
+         section--flush-top: the section above already has space under it. -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="cta-card reveal">
+                <p class="eyebrow eyebrow--center">Open seven days a week</p>
+                <h2>Hungry?</h2>
+                <p>Book a table or just walk in. There is always room for one more.</p>
+                <a href="PizzaKontakt.html" class="menu-button menu-button--light">Find us <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
 
 </main>
 
-<footer>
+<!-- FOOTER: brand | visit | hours | explore, then a copyright row -->
+<footer class="site-footer">
+
+    <div class="container footer-grid">
+
+        <!-- BRAND: the wordmark (made cream with a CSS filter) and a short text -->
+        <div class="footer-brand">
+            <img src="images/wordmark.png" class="footer-wordmark"
+                 alt="Pomodoro – Pizzeria &amp; Bar, Est. 1946, Italian Style">
+            <p>Wood-fired pizza and fresh pasta, made by hand in the heart of Malmö since 1946.</p>
+        </div>
+
+        <!-- VISIT: <address> is the right tag for contact details -->
+        <div>
+            <h2 class="footer-heading">Visit</h2>
+            <address>
+                Lilla Torg 5<br>
+                211 34 Malmö<br>
+                <a href="tel:+4640987654">040-98 76 54</a><br>
+                <a href="mailto:ciao@pomodoro.se">ciao@pomodoro.se</a>
+            </address>
+        </div>
+
+        <!-- HOURS -->
+        <div>
+            <h2 class="footer-heading">Hours</h2>
+            <p>Mon – Thu  11 – 22<br>
+               Fri – Sat  11 – 23<br>
+               Sunday  12 – 21</p>
+        </div>
+
+        <!-- EXPLORE: the same links as the navbar -->
+        <nav aria-label="Footer">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+                <li><a href="Pizza.html">Home</a></li>
+                <li><a href="PizzaMenu.html">Menu</a></li>
+                <li><a href="PizzaAbout.html">Our Story</a></li>
+                <li><a href="PizzaKontakt.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- BOTTOM ROW. Write where your photos and videos came from here too. -->
+    <div class="container footer-bottom">
+        <p>© 2026 Pomodoro Pizzeria &amp; Bar</p>
+        <p>Made with <em>amore</em> in Malmö.</p>
+    </div>
+
+    <!-- Decorative pizza in the corner, so alt is empty -->
     <img src="images/pizza-spin.png" class="footer-photo" alt="">
-    <p>POMODORO PIZZERIA &amp; BAR</p>
-    <p>POMODORO. © 2026 Made with amore.</p>
+
 </footer>
 
 <script src="script.js"></script>

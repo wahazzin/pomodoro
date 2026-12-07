@@ -9,22 +9,32 @@
 
 <body>
 
+<!-- SKIP LINK: the first thing the Tab key reaches. Lets keyboard
+     users jump straight to the content, past the navbar. -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- SUB PAGE HEADER: only the navbar, no video -->
 <header class="site-header sub">
 
-    <nav class="navbar">
+    <!-- NAVBAR: a grid with three columns – links | logo | links.
+         aria-current="page" marks the page we are on. -->
+    <nav class="navbar" aria-label="Main">
 
+        <!-- LEFT LINKS -->
         <ul class="nav-links nav-left">
             <li><a href="Pizza.html">HOME</a></li>
             <li><a href="PizzaMenu.html">MENU</a></li>
         </ul>
 
+        <!-- CENTER LOGO -->
         <a href="Pizza.html" class="logo">
-            <img src="images/logo.png" alt="Pomodoro Pizzeria">
+            <img src="images/logo.png" alt="Pomodoro Pizzeria – back to the home page">
         </a>
 
+        <!-- RIGHT LINKS -->
         <ul class="nav-links nav-right">
             <li><a href="PizzaAbout.html">OUR STORY</a></li>
-            <li><a href="PizzaKontakt.html">CONTACT</a></li>
+            <li><a href="PizzaKontakt.html" aria-current="page">CONTACT</a></li>
         </ul>
 
     </nav>
@@ -32,65 +42,136 @@
 </header>
 
 
-<main class="sub-page">
+<main id="main">
 
-    <div class="menu-intro">
-        <p class="small-heading">COME AND SEE US</p>
-        <h1>Contact</h1>
-        <p>Walk in, call us, or book a table for a bigger group.</p>
-    </div>
+    <!-- PAGE INTRO: label, title, short text and a small ornament -->
+    <section class="page-intro">
+        <div class="container">
+            <p class="eyebrow eyebrow--center">Come and see us</p>
+            <h1>Contact</h1>
+            <p class="lead">Walk in, call us, or book a table for a bigger group.</p>
+            <span class="ornament" aria-hidden="true"></span>
+        </div>
+    </section>
 
-    <div class="contact-grid">
 
-        <div>
-            <div class="contact-block">
-                <h3>ADDRESS</h3>
-                <!-- CHANGE: write the address you want here -->
-                <p>Lilla Torg 5<br>211 34 Malmö</p>
+    <!-- CONTACT: details on the left, the map on the right -->
+    <section class="section section--flush-top">
+        <div class="container contact-grid">
+
+            <div class="contact-details reveal">
+
+                <div class="contact-block">
+                    <h2>Address</h2>
+                    <!-- CHANGE: write the address you want here -->
+                    <address>Lilla Torg 5<br>211 34 Malmö</address>
+                </div>
+
+                <div class="contact-block">
+                    <h2>Phone</h2>
+                    <!-- tel: makes it callable on a phone -->
+                    <p><a href="tel:+4640987654">040-98 76 54</a></p>
+                </div>
+
+                <div class="contact-block">
+                    <h2>Email</h2>
+                    <!-- mailto: opens the mail app -->
+                    <p><a href="mailto:ciao@pomodoro.se">ciao@pomodoro.se</a></p>
+                </div>
+
+                <!-- OPENING HOURS: a table, because it is rows of day + time.
+                     <th scope="row"> tells screen readers the day is the label. -->
+                <div class="contact-block contact-hours">
+                    <h2>Opening hours</h2>
+                    <table class="hours">
+                        <tr><th scope="row">Monday – Thursday</th><td>11:00 – 22:00</td></tr>
+                        <tr><th scope="row">Friday – Saturday</th><td>11:00 – 23:00</td></tr>
+                        <tr><th scope="row">Sunday</th><td>12:00 – 21:00</td></tr>
+                    </table>
+                </div>
+
             </div>
 
-            <div class="contact-block">
-                <h3>PHONE</h3>
-                <!-- tel: makes it callable on a phone -->
-                <p><a href="tel:+4640987654">040-98 76 54</a></p>
+            <!-- The map, with the same red frame as the photos.
+                 The CSS filter gives it a warm tone so it fits the site. -->
+            <div class="framed reveal">
+                <iframe class="map"
+                        src="https://www.google.com/maps?q=Lilla+Torg+Malm%C3%B6&amp;z=16&amp;output=embed"
+                        title="Map showing where Pomodoro is, at Lilla Torg in Malmö"
+                        loading="lazy"></iframe>
             </div>
 
-            <div class="contact-block">
-                <h3>EMAIL</h3>
-                <!-- mailto: opens the mail app -->
-                <p><a href="mailto:ciao@pomodoro.se">ciao@pomodoro.se</a></p>
-            </div>
+        </div>
+    </section>
 
-            <div class="contact-block">
-                <h3>OPENING HOURS</h3>
-                <table class="hours">
-                    <tr><td>Monday – Thursday</td><td>11:00 – 22:00</td></tr>
-                    <tr><td>Friday – Saturday</td><td>11:00 – 23:00</td></tr>
-                    <tr><td>Sunday</td><td>12:00 – 21:00</td></tr>
-                </table>
+    <!-- CALL TO ACTION: the red card that tells the visitor what to do next.
+         section--flush-top: the section above already has space under it. -->
+    <section class="section section--flush-top">
+        <div class="container">
+            <div class="cta-card reveal">
+                <p class="eyebrow eyebrow--center">Bigger group?</p>
+                <h2>Booking a bigger table?</h2>
+                <p>Give us a call and we will set it up for you.</p>
+                <a href="tel:+4640987654" class="menu-button menu-button--light">Call us <span class="arrow" aria-hidden="true">→</span></a>
             </div>
         </div>
-
-        <!-- The map. The CSS filter gives it a warm tone so it fits the site. -->
-        <iframe class="map"
-                src="https://www.google.com/maps?q=Lilla+Torg+Malm%C3%B6&z=16&output=embed"
-                title="Map to Pomodoro"
-                loading="lazy"></iframe>
-
-    </div>
-
-    <div class="menu-note">
-        <h2>Booking a bigger table?</h2>
-        <p>Give us a call and we will set it up for you.</p>
-        <a href="tel:+4640987654" class="menu-button">CALL US →</a>
-    </div>
+    </section>
 
 </main>
 
-<footer>
+<!-- FOOTER: brand | visit | hours | explore, then a copyright row -->
+<footer class="site-footer">
+
+    <div class="container footer-grid">
+
+        <!-- BRAND: the wordmark (made cream with a CSS filter) and a short text -->
+        <div class="footer-brand">
+            <img src="images/wordmark.png" class="footer-wordmark"
+                 alt="Pomodoro – Pizzeria &amp; Bar, Est. 1946, Italian Style">
+            <p>Wood-fired pizza and fresh pasta, made by hand in the heart of Malmö since 1946.</p>
+        </div>
+
+        <!-- VISIT: <address> is the right tag for contact details -->
+        <div>
+            <h2 class="footer-heading">Visit</h2>
+            <address>
+                Lilla Torg 5<br>
+                211 34 Malmö<br>
+                <a href="tel:+4640987654">040-98 76 54</a><br>
+                <a href="mailto:ciao@pomodoro.se">ciao@pomodoro.se</a>
+            </address>
+        </div>
+
+        <!-- HOURS -->
+        <div>
+            <h2 class="footer-heading">Hours</h2>
+            <p>Mon – Thu  11 – 22<br>
+               Fri – Sat  11 – 23<br>
+               Sunday  12 – 21</p>
+        </div>
+
+        <!-- EXPLORE: the same links as the navbar -->
+        <nav aria-label="Footer">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+                <li><a href="Pizza.html">Home</a></li>
+                <li><a href="PizzaMenu.html">Menu</a></li>
+                <li><a href="PizzaAbout.html">Our Story</a></li>
+                <li><a href="PizzaKontakt.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- BOTTOM ROW. Write where your photos and videos came from here too. -->
+    <div class="container footer-bottom">
+        <p>© 2026 Pomodoro Pizzeria &amp; Bar</p>
+        <p>Made with <em>amore</em> in Malmö.</p>
+    </div>
+
+    <!-- Decorative pizza in the corner, so alt is empty -->
     <img src="images/pizza-spin.png" class="footer-photo" alt="">
-    <p>POMODORO PIZZERIA &amp; BAR</p>
-    <p>POMODORO. © 2026 Made with amore.</p>
+
 </footer>
 
 <script src="script.js"></script>
